@@ -6,7 +6,6 @@
 "use strict";
 
 /* ── API config ─────────────────────────────────────────────────────────── */
-const API_KEY = "72343ce61ffa78dbd487319404cb6d34";
 let currentCat = "general";
 
 /* ── Category → emoji map ───────────────────────────────────────────────── */
@@ -266,7 +265,7 @@ async function fetchNews(category, keyword) {
       : `Latest ${capCat} Stories`;
   }
 
-  let url = `https://gnews.io/api/v4/top-headlines?token=${API_KEY}&lang=en&topic=${category}&max=10`;
+  let url = `/api/news?category=${category}&max=10`;
   if (keyword) url += `&q=${encodeURIComponent(keyword)}`;
 
   try {
