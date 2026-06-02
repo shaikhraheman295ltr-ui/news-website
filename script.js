@@ -270,8 +270,8 @@ async function fetchNews(category, keyword) {
 
   try {
     const res  = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
     const box = document.getElementById("news-container");
     box.innerHTML = "";

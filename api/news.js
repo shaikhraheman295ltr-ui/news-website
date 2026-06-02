@@ -1,4 +1,4 @@
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   const { category = "general", q, max = 10 } = req.query;
   const apiKey = process.env.GNEWS_API_KEY;
 
@@ -17,4 +17,4 @@ export default async function handler(req, res) {
   } catch (err) {
     return res.status(500).json({ error: err.message });
   }
-}
+};
