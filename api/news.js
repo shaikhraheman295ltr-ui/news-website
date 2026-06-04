@@ -6,8 +6,14 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: "GNEWS_API_KEY not configured" });
   }
 
-  let url = `https://gnews.io/api/v4/top-headlines?token=${apiKey}&lang=en&topic=${category}&max=${max}`;
-  if (q) url += `&q=${encodeURIComponent(q)}`;
+  let topic = category;
+  let query = q || "";
+  if (category === "geopolitics") {
+    topic = "world";
+    query = query ? `geopolitics ${query}` : "geopolitics";
+  }
+  let url = `https://gnews.io/api/v4/top-headlines?token=${apiKey}&lang=en&topic=${topic}&max=${max}`;
+  if (query) url += `&q=${encodeURIComponent(query)}`;
 
   try {
     const response = await fetch(url);
